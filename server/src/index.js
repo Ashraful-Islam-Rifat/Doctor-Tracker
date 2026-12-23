@@ -11,7 +11,7 @@ const { MONGODB_URI, JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD, CLIENT_URL, PORT =
 if (!MONGODB_URI || !JWT_SECRET) throw new Error('Set MONGODB_URI and JWT_SECRET');
 
 const app = express();
-app.use(cors({ origin: CLIENT_URL }), express.json({ limit: '10kb' }));
+app.use(cors(), express.json({ limit: '10kb' }));
 app.post('/api/auth/login', login);
 app.use('/api', requireAuth, router);
 app.use((err, req, res, next) => {
